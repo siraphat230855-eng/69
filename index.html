@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>STEM69 | Contact</title>
+    <title>My Social | Contact</title>
     <style>
         * {
             margin: 0;
@@ -17,438 +17,104 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            background-color: #05000d;
-            overflow-x: hidden;
-            overflow-y: auto;
-            position: relative;
-            perspective: 1000px;
-            padding: 24px 0;
+            background-color: #11131a;
+            color: #f3f4f6;
+            padding: 24px 16px;
         }
 
-        /* ===== พื้นหลังโลโก้ 3D ===== */
-        .bg-3d-wrapper {
-            position: fixed;
-            top: -12%;
-            left: -12%;
-            width: 124%;
-            height: 124%;
-            z-index: 0;
-            pointer-events: none;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            transform-style: preserve-3d;
-            transition: transform 0.25s ease-out;
-        }
-
-        .bg-3d-image {
-            width: 100%;
-            height: 100%;
-            background: url('CA3CCF8E-07EF-4542-A288-DA069208CD44.png') center center / cover no-repeat;
-            opacity: 0.6;
-            filter: contrast(1.12) brightness(0.92);
-            animation: float3D 11s infinite ease-in-out;
-        }
-
-        .bg-overlay {
-            position: fixed;
-            inset: 0;
-            background: radial-gradient(circle at center, rgba(15, 5, 35, 0.25) 0%, rgba(5, 0, 15, 0.82) 100%);
-            z-index: 1;
-            pointer-events: none;
-        }
-
-        @keyframes float3D {
-            0%, 100% {
-                transform: scale(1.05) translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg);
-            }
-            25% {
-                transform: scale(1.08) translate3d(-1.2%, -1.5%, 20px) rotateX(2.5deg) rotateY(-2.5deg);
-            }
-            50% {
-                transform: scale(1.06) translate3d(1.2%, 1%, 10px) rotateX(-2deg) rotateY(2.5deg);
-            }
-            75% {
-                transform: scale(1.09) translate3d(1.5%, -1.2%, 25px) rotateX(1.5deg) rotateY(1.5deg);
-            }
-        }
-
-        /* ===== Canvas สายฟ้าเคลื่อนไหว ===== */
-        #lightning-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 2;
-            pointer-events: none;
-        }
-
-        .flash {
-            position: fixed;
-            inset: 0;
-            background: rgba(192, 132, 252, 0.16);
-            z-index: 3;
-            pointer-events: none;
-            opacity: 0;
-            transition: opacity 0.1s ease-out;
-        }
-
-        /* ===== จุดประกายลอย ===== */
-        .spark {
-            position: fixed;
-            width: 3px;
-            height: 3px;
-            background: white;
-            border-radius: 50%;
-            box-shadow: 0 0 8px #c084fc, 0 0 16px #a855f7;
-            z-index: 4;
-            pointer-events: none;
-            animation: floatSpark 6s infinite ease-in-out;
-        }
-
-        @keyframes floatSpark {
-            0% { transform: translateY(105vh) scale(0); opacity: 0; }
-            15% { opacity: 1; }
-            85% { opacity: 1; }
-            100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
-        }
-
-        /* ===== การ์ดเนื้อหา ===== */
         .card {
-            position: relative;
-            z-index: 10;
-            background: rgba(12, 6, 28, 0.56);
-            border-radius: 24px;
-            padding: 36px 26px;
-            width: 90%;
-            max-width: 420px;
-            border: 1px solid rgba(192, 132, 252, 0.32);
-            box-shadow:
-                0 0 40px rgba(139, 92, 246, 0.25),
-                inset 0 0 30px rgba(168, 85, 247, 0.1);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            transform-style: preserve-3d;
-            transition: transform 0.2s ease-out;
-        }
-
-        .logo-container {
-            text-align: center;
-            margin-bottom: 24px;
-        }
-
-        .logo {
-            width: 110px;
-            height: 110px;
-            border-radius: 50%;
-            background: linear-gradient(145deg, #2a1050, #120624);
-            border: 2px solid rgba(192, 132, 252, 0.55);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto;
-            overflow: hidden;
-            box-shadow:
-                0 0 30px rgba(168, 85, 247, 0.5),
-                inset 0 0 20px rgba(216, 180, 254, 0.2);
-            animation: floatLogo 3.5s infinite ease-in-out;
-            transition: transform 0.3s ease;
-        }
-
-        .logo img {
             width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .logo:hover {
-            transform: translateY(-6px) scale(1.06);
-        }
-
-        @keyframes floatLogo {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-10px); }
+            max-width: 400px;
+            background: #1a1d27;
+            border: 1px solid #2b3040;
+            border-radius: 18px;
+            padding: 32px 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
         }
 
         h1 {
             text-align: center;
-            color: #f3e8ff;
             font-size: 22px;
-            margin: 16px 0 8px;
-            text-shadow: 0 0 14px rgba(192, 132, 252, 0.7);
+            margin-bottom: 8px;
         }
 
         .subtitle {
             text-align: center;
-            color: #c4b5fd;
+            color: #9ca3af;
             font-size: 14px;
-            margin-bottom: 26px;
-            line-height: 1.6;
-        }
-
-        .status-tag {
-            display: inline-block;
-            background: rgba(34, 197, 94, 0.18);
-            color: #86efac;
-            font-size: 12px;
-            padding: 4px 12px;
-            border-radius: 20px;
-            margin-bottom: 6px;
-            border: 1px solid rgba(34, 197, 94, 0.3);
+            margin-bottom: 24px;
+            line-height: 1.5;
         }
 
         .social-btn {
             display: flex;
             align-items: center;
-            gap: 14px;
+            gap: 12px;
             width: 100%;
-            padding: 15px 20px;
-            margin-bottom: 13px;
-            background: rgba(25, 14, 48, 0.72);
-            border: 1px solid rgba(167, 139, 250, 0.25);
-            border-radius: 14px;
-            color: white;
+            padding: 14px 18px;
+            margin-bottom: 12px;
+            background: #232736;
+            border: 1px solid #32384d;
+            border-radius: 12px;
+            color: #ffffff;
             font-size: 16px;
             text-decoration: none;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .social-btn::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(192, 132, 252, 0.2), transparent);
-            transition: left 0.5s ease;
-        }
-
-        .social-btn:hover::before {
-            left: 100%;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
         }
 
         .social-btn:hover {
-            transform: translateY(-3px) scale(1.02);
-            border-color: rgba(192, 132, 252, 0.7);
-            box-shadow: 0 8px 24px rgba(139, 92, 246, 0.35);
-            background: rgba(40, 22, 75, 0.85);
-        }
-
-        .social-btn .icon {
-            width: 26px;
-            height: 26px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 20px;
+            background: #2c3144;
+            border-color: #4b5563;
         }
 
         .social-btn span {
             flex: 1;
-            text-align: left;
         }
 
         .link-icon {
-            opacity: 0.5;
+            color: #9ca3af;
             font-size: 14px;
         }
 
-        .line { border-left: 3px solid #00c300; }
-        .ig { border-left: 3px solid #e1306c; }
-        .fb { border-left: 3px solid #1877f2; }
-        .dc { border-left: 3px solid #5865f2; }
-        .support { border-left: 3px solid #facc15; }
-
         .footer {
             text-align: center;
-            margin-top: 26px;
-            color: #9ca3af;
+            margin-top: 20px;
+            color: #6b7280;
             font-size: 12px;
         }
     </style>
 </head>
 <body>
+    <div class="card">
+        <h1>ช่องทางการติดต่อ</h1>
+        <p class="subtitle">เลือกช่องทางที่ต้องการติดต่อได้เลย</p>
 
-    <div class="bg-3d-wrapper" id="bgWrapper">
-        <div class="bg-3d-image"></div>
-    </div>
-    <div class="bg-overlay"></div>
-
-    <canvas id="lightning-canvas"></canvas>
-    <div class="flash" id="flash"></div>
-
-    <div class="card" id="card">
-        <div class="logo-container">
-            <div class="logo">
-                <img src="CA3CCF8E-07EF-4542-A288-DA069208CD44.png" alt="STEM69 Logo">
-            </div>
-            <h1>🔥 ช่องทางการติดต่อ 🔥</h1>
-            <p class="subtitle">
-                <span class="status-tag">● SOCIAL CONNECTION</span><br>
-                ยินดีต้อนรับเข้าสู่ช่องทางส่วนตัวของผม<br>
-                เลือกช่องทางที่ต้องการติดต่อได้เลย👇
-            </p>
-        </div>
-
-        <a href="https://line.me/ti/p/MNShdZVMEn" target="_blank" class="social-btn line">
-            <div class="icon">💬</div>
+        <a href="https://line.me/ti/p/MNShdZVMEn" target="_blank" rel="noopener noreferrer" class="social-btn">
             <span>LINE</span>
             <span class="link-icon">↗</span>
         </a>
 
-        <a href="https://www.instagram.com/phumlaphat?gwpx=NXI1NnZwZmdpMm10&utm_source=qr" target="_blank" class="social-btn ig">
-            <div class="icon">📷</div>
+        <a href="https://www.instagram.com/phumlaphat?gwpx=NXI1NnZwZmdpMm10&utm_source=qr" target="_blank" rel="noopener noreferrer" class="social-btn">
             <span>Instagram</span>
             <span class="link-icon">↗</span>
         </a>
 
-        <a href="https://www.facebook.com/share/1AQCL3UGTH/?mibextid=wwXIfr" target="_blank" class="social-btn fb">
-            <div class="icon">📘</div>
+        <a href="https://www.facebook.com/share/1AQCL3UGTH/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="social-btn">
             <span>Facebook</span>
             <span class="link-icon">↗</span>
         </a>
 
-        <a href="https://discord.gg/XrbcZWjuz" target="_blank" class="social-btn dc">
-            <div class="icon">🎮</div>
+        <a href="https://discord.gg/XrbcZWjuz" target="_blank" rel="noopener noreferrer" class="social-btn">
             <span>Discord</span>
             <span class="link-icon">↗</span>
         </a>
 
-        <a href="https://ezdn.app/stem49" target="_blank" class="social-btn support">
-            <div class="icon">💛</div>
+        <a href="https://ezdn.app/stem49" target="_blank" rel="noopener noreferrer" class="social-btn">
             <span>โดเนท / สนับสนุน</span>
             <span class="link-icon">↗</span>
         </a>
 
-        <div class="footer">
-            MADE WITH ❤️ | THANK YOU FOR VISITING
-        </div>
+        <div class="footer">THANK YOU FOR VISITING</div>
     </div>
-
-    <script>
-        const sparkCount = 26;
-        for (let i = 0; i < sparkCount; i++) {
-            const spark = document.createElement('div');
-            spark.className = 'spark';
-            spark.style.left = Math.random() * 100 + '%';
-            spark.style.animationDelay = Math.random() * 6 + 's';
-            spark.style.animationDuration = (4 + Math.random() * 4) + 's';
-            document.body.appendChild(spark);
-        }
-
-        const bgWrapper = document.getElementById('bgWrapper');
-        const card = document.getElementById('card');
-
-        function applyTilt(nx, ny) {
-            const x = Math.max(-1, Math.min(1, nx));
-            const y = Math.max(-1, Math.min(1, ny));
-            bgWrapper.style.transform = `translate3d(${-x * 22}px, ${-y * 22}px, 0) rotateY(${x * 5}deg) rotateX(${-y * 5}deg)`;
-            card.style.transform = `rotateY(${x * 3.5}deg) rotateX(${-y * 3.5}deg)`;
-        }
-
-        document.addEventListener('mousemove', (e) => {
-            const x = (e.clientX / window.innerWidth - 0.5) * 2;
-            const y = (e.clientY / window.innerHeight - 0.5) * 2;
-            applyTilt(x, y);
-        });
-
-        document.addEventListener('touchmove', (e) => {
-            if (!e.touches.length) return;
-            const t = e.touches[0];
-            const x = (t.clientX / window.innerWidth - 0.5) * 1.4;
-            const y = (t.clientY / window.innerHeight - 0.5) * 1.4;
-            applyTilt(x, y);
-        }, { passive: true });
-
-        window.addEventListener('deviceorientation', (e) => {
-            if (e.gamma === null || e.beta === null) return;
-            const x = e.gamma / 30;
-            const y = (e.beta - 45) / 30;
-            applyTilt(x, y);
-        }, { passive: true });
-
-        const canvas = document.getElementById('lightning-canvas');
-        const ctx = canvas.getContext('2d');
-        const flash = document.getElementById('flash');
-
-        function resizeCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        }
-        window.addEventListener('resize', resizeCanvas);
-        resizeCanvas();
-
-        let bolts = [];
-
-        function createBolt(x, y, angle, length, branch = false) {
-            const segments = [];
-            let currX = x;
-            let currY = y;
-            const steps = branch ? 8 : 16;
-            const stepLength = length / steps;
-
-            for (let i = 0; i < steps; i++) {
-                const nextAngle = angle + (Math.random() - 0.5) * 1.1;
-                const nextX = currX + Math.cos(nextAngle) * stepLength;
-                const nextY = currY + Math.sin(nextAngle) * stepLength;
-                segments.push({ x1: currX, y1: currY, x2: nextX, y2: nextY });
-
-                if (!branch && Math.random() < 0.25) {
-                    bolts.push(createBolt(currX, currY, nextAngle + (Math.random() > 0.5 ? 0.6 : -0.6), length * 0.45, true));
-                }
-                currX = nextX;
-                currY = nextY;
-            }
-            return { segments, alpha: 1, width: branch ? 1.2 : 2.8 };
-        }
-
-        function triggerLightning() {
-            const startX = Math.random() * canvas.width;
-            const startY = Math.random() * (canvas.height * 0.2);
-            const angle = Math.PI / 2 + (Math.random() - 0.5) * 0.6;
-            const length = canvas.height * (0.5 + Math.random() * 0.5);
-
-            bolts.push(createBolt(startX, startY, angle, length, false));
-
-            flash.style.opacity = Math.random() * 0.5 + 0.15;
-            setTimeout(() => { flash.style.opacity = 0; }, 80);
-
-            setTimeout(triggerLightning, 900 + Math.random() * 2000);
-        }
-
-        function animateLightning() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-            for (let i = bolts.length - 1; i >= 0; i--) {
-                const b = bolts[i];
-                ctx.save();
-                ctx.strokeStyle = `rgba(235, 220, 255, ${b.alpha})`;
-                ctx.shadowColor = '#a855f7';
-                ctx.shadowBlur = 18;
-                ctx.lineWidth = b.width;
-                ctx.beginPath();
-                b.segments.forEach(s => {
-                    ctx.moveTo(s.x1, s.y1);
-                    ctx.lineTo(s.x2, s.y2);
-                });
-                ctx.stroke();
-                ctx.restore();
-
-                b.alpha -= 0.045;
-                if (b.alpha <= 0) {
-                    bolts.splice(i, 1);
-                }
-            }
-
-            requestAnimationFrame(animateLightning);
-        }
-
-        animateLightning();
-        triggerLightning();
-    </script>
 </body>
 </html>
