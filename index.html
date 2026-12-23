@@ -18,42 +18,42 @@
             justify-content: center;
             align-items: center;
             background-color: #05000d;
-            overflow: hidden;
+            overflow-x: hidden;
+            overflow-y: auto;
             position: relative;
-            perspective: 1000px; /* เปิดใช้งานมิติ 3D */
+            perspective: 1000px;
+            padding: 24px 0;
         }
 
         /* ===== พื้นหลังโลโก้ 3D ===== */
         .bg-3d-wrapper {
             position: fixed;
-            top: -10%;
-            left: -10%;
-            width: 120%;
-            height: 120%;
+            top: -12%;
+            left: -12%;
+            width: 124%;
+            height: 124%;
             z-index: 0;
             pointer-events: none;
             display: flex;
             justify-content: center;
             align-items: center;
             transform-style: preserve-3d;
-            transition: transform 0.2s ease-out;
+            transition: transform 0.25s ease-out;
         }
 
         .bg-3d-image {
             width: 100%;
             height: 100%;
-            /* เปลี่ยนชื่อไฟล์รูปตรงนี้ให้ตรงกับไฟล์ที่คุณเซฟไว้ */
             background: url('bg-logo.jpg') center center / cover no-repeat;
-            opacity: 0.55; /* ปรับความชัดของโลโก้พื้นหลังได้ตรงนี้ (0.1 - 1.0) */
-            filter: contrast(1.1) brightness(0.9);
-            animation: float3D 12s infinite ease-in-out;
+            opacity: 0.6;
+            filter: contrast(1.12) brightness(0.92);
+            animation: float3D 11s infinite ease-in-out;
         }
 
-        /* เลเยอร์แสงสีดำ-ม่วงทับเบาๆ เพื่อให้ปุ่มอ่านง่าย */
         .bg-overlay {
             position: fixed;
             inset: 0;
-            background: radial-gradient(circle at center, rgba(15, 5, 35, 0.3) 0%, rgba(5, 0, 15, 0.85) 100%);
+            background: radial-gradient(circle at center, rgba(15, 5, 35, 0.25) 0%, rgba(5, 0, 15, 0.82) 100%);
             z-index: 1;
             pointer-events: none;
         }
@@ -63,13 +63,13 @@
                 transform: scale(1.05) translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg);
             }
             25% {
-                transform: scale(1.08) translate3d(-1%, -1.5%, 20px) rotateX(2deg) rotateY(-2deg);
+                transform: scale(1.08) translate3d(-1.2%, -1.5%, 20px) rotateX(2.5deg) rotateY(-2.5deg);
             }
             50% {
-                transform: scale(1.06) translate3d(1%, 1%, 10px) rotateX(-1.5deg) rotateY(2deg);
+                transform: scale(1.06) translate3d(1.2%, 1%, 10px) rotateX(-2deg) rotateY(2.5deg);
             }
             75% {
-                transform: scale(1.09) translate3d(1.5%, -1%, 25px) rotateX(1deg) rotateY(1.5deg);
+                transform: scale(1.09) translate3d(1.5%, -1.2%, 25px) rotateX(1.5deg) rotateY(1.5deg);
             }
         }
 
@@ -84,11 +84,10 @@
             pointer-events: none;
         }
 
-        /* แสงแฟลชตอนสายฟ้าฟาด */
         .flash {
             position: fixed;
             inset: 0;
-            background: rgba(192, 132, 252, 0.15);
+            background: rgba(192, 132, 252, 0.16);
             z-index: 3;
             pointer-events: none;
             opacity: 0;
@@ -119,13 +118,13 @@
         .card {
             position: relative;
             z-index: 10;
-            background: rgba(12, 6, 28, 0.58); /* โปร่งแสงเพื่อให้เห็นโลโก้ 3D ด้านหลัง */
+            background: rgba(12, 6, 28, 0.56);
             border-radius: 24px;
-            padding: 38px 28px;
+            padding: 36px 26px;
             width: 90%;
             max-width: 420px;
-            border: 1px solid rgba(192, 132, 252, 0.3);
-            box-shadow: 
+            border: 1px solid rgba(192, 132, 252, 0.32);
+            box-shadow:
                 0 0 40px rgba(139, 92, 246, 0.25),
                 inset 0 0 30px rgba(168, 85, 247, 0.1);
             backdrop-filter: blur(8px);
@@ -134,7 +133,6 @@
             transition: transform 0.2s ease-out;
         }
 
-        /* ===== โลโก้ลอย 3D บนการ์ด ===== */
         .logo-container {
             text-align: center;
             margin-bottom: 24px;
@@ -145,13 +143,13 @@
             height: 110px;
             border-radius: 50%;
             background: linear-gradient(145deg, #2a1050, #120624);
-            border: 2px solid rgba(192, 132, 252, 0.5);
+            border: 2px solid rgba(192, 132, 252, 0.55);
             display: flex;
             align-items: center;
             justify-content: center;
             margin: 0 auto;
             overflow: hidden;
-            box-shadow: 
+            box-shadow:
                 0 0 30px rgba(168, 85, 247, 0.5),
                 inset 0 0 20px rgba(216, 180, 254, 0.2);
             animation: floatLogo 3.5s infinite ease-in-out;
@@ -200,7 +198,6 @@
             border: 1px solid rgba(34, 197, 94, 0.3);
         }
 
-        /* ===== ปุ่มโซเชียล ===== */
         .social-btn {
             display: flex;
             align-items: center;
@@ -208,7 +205,7 @@
             width: 100%;
             padding: 15px 20px;
             margin-bottom: 13px;
-            background: rgba(25, 14, 48, 0.7);
+            background: rgba(25, 14, 48, 0.72);
             border: 1px solid rgba(167, 139, 250, 0.25);
             border-radius: 14px;
             color: white;
@@ -260,14 +257,12 @@
             font-size: 14px;
         }
 
-        /* ===== สีแต่ละปุ่ม ===== */
         .line { border-left: 3px solid #00c300; }
         .ig { border-left: 3px solid #e1306c; }
         .fb { border-left: 3px solid #1877f2; }
         .dc { border-left: 3px solid #5865f2; }
         .support { border-left: 3px solid #facc15; }
 
-        /* ===== ล่างสุด ===== */
         .footer {
             text-align: center;
             margin-top: 26px;
@@ -278,21 +273,17 @@
 </head>
 <body>
 
-    <!-- พื้นหลังโลโก้ 3D -->
     <div class="bg-3d-wrapper" id="bgWrapper">
         <div class="bg-3d-image"></div>
     </div>
     <div class="bg-overlay"></div>
 
-    <!-- Canvas วาดสายฟ้าเคลื่อนไหว -->
     <canvas id="lightning-canvas"></canvas>
     <div class="flash" id="flash"></div>
 
-    <!-- การ์ดเนื้อหา -->
     <div class="card" id="card">
         <div class="logo-container">
             <div class="logo">
-                <!-- ใส่รูปโลโก้ในวงกลมด้วย (ใช้ไฟล์เดียวกัน) -->
                 <img src="bg-logo.jpg" alt="STEM69 Logo">
             </div>
             <h1>🔥 ช่องทางการติดต่อ 🔥</h1>
@@ -303,7 +294,6 @@
             </p>
         </div>
 
-        <!-- ปุ่มติดต่อ -->
         <a href="https://line.me/ti/p/MNShdZVMEn" target="_blank" class="social-btn line">
             <div class="icon">💬</div>
             <span>LINE</span>
@@ -340,8 +330,7 @@
     </div>
 
     <script>
-        // ===== 1. สร้างจุดประกายลอย =====
-        const sparkCount = 28;
+        const sparkCount = 26;
         for (let i = 0; i < sparkCount; i++) {
             const spark = document.createElement('div');
             spark.className = 'spark';
@@ -351,21 +340,37 @@
             document.body.appendChild(spark);
         }
 
-        // ===== 2. เอฟเฟกต์ 3D Parallax ขยับตามเมาส์ =====
         const bgWrapper = document.getElementById('bgWrapper');
         const card = document.getElementById('card');
 
-        document.addEventListener('mousemove', (e) => {
-            const x = (e.clientX / window.innerWidth - 0.5) * 2; // -1 ถึง 1
-            const y = (e.clientY / window.innerHeight - 0.5) * 2; // -1 ถึง 1
+        function applyTilt(nx, ny) {
+            const x = Math.max(-1, Math.min(1, nx));
+            const y = Math.max(-1, Math.min(1, ny));
+            bgWrapper.style.transform = `translate3d(${-x * 22}px, ${-y * 22}px, 0) rotateY(${x * 5}deg) rotateX(${-y * 5}deg)`;
+            card.style.transform = `rotateY(${x * 3.5}deg) rotateX(${-y * 3.5}deg)`;
+        }
 
-            // พื้นหลังขยับสวนทางเมาส์แบบ 3D
-            bgWrapper.style.transform = `translate3d(${-x * 20}px, ${-y * 20}px, 0) rotateY(${x * 5}deg) rotateX(${-y * 5}deg)`;
-            // การ์ดเอียงตามเมาส์เบาๆ
-            card.style.transform = `rotateY(${x * 4}deg) rotateX(${-y * 4}deg)`;
+        document.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth - 0.5) * 2;
+            const y = (e.clientY / window.innerHeight - 0.5) * 2;
+            applyTilt(x, y);
         });
 
-        // ===== 3. เอฟเฟกต์สายฟ้าเคลื่อนไหว (Canvas) =====
+        document.addEventListener('touchmove', (e) => {
+            if (!e.touches.length) return;
+            const t = e.touches[0];
+            const x = (t.clientX / window.innerWidth - 0.5) * 1.4;
+            const y = (t.clientY / window.innerHeight - 0.5) * 1.4;
+            applyTilt(x, y);
+        }, { passive: true });
+
+        window.addEventListener('deviceorientation', (e) => {
+            if (e.gamma === null || e.beta === null) return;
+            const x = e.gamma / 30;
+            const y = (e.beta - 45) / 30;
+            applyTilt(x, y);
+        }, { passive: true });
+
         const canvas = document.getElementById('lightning-canvas');
         const ctx = canvas.getContext('2d');
         const flash = document.getElementById('flash');
@@ -392,7 +397,6 @@
                 const nextY = currY + Math.sin(nextAngle) * stepLength;
                 segments.push({ x1: currX, y1: currY, x2: nextX, y2: nextY });
 
-                // แตกกิ่งสายฟ้า
                 if (!branch && Math.random() < 0.25) {
                     bolts.push(createBolt(currX, currY, nextAngle + (Math.random() > 0.5 ? 0.6 : -0.6), length * 0.45, true));
                 }
@@ -410,12 +414,10 @@
 
             bolts.push(createBolt(startX, startY, angle, length, false));
 
-            // แสงแฟลชเบาๆ
-            flash.style.opacity = Math.random() * 0.6 + 0.2;
+            flash.style.opacity = Math.random() * 0.5 + 0.15;
             setTimeout(() => { flash.style.opacity = 0; }, 80);
 
-            // สุ่มเวลาสายฟ้าฟาดครั้งต่อไป (0.8 - 2.8 วินาที)
-            setTimeout(triggerLightning, 800 + Math.random() * 2000);
+            setTimeout(triggerLightning, 900 + Math.random() * 2000);
         }
 
         function animateLightning() {
