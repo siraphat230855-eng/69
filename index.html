@@ -3,16 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ช่องทางการติดต่อ | Contact</title>
+    <title>STEM69 | ช่องทางการติดต่อ</title>
     <style>
         :root {
-            --bg-dark: #090b10;
-            --card-bg: rgba(18, 22, 34, 0.78);
-            --card-border: rgba(255, 255, 255, 0.09);
-            --btn-bg: rgba(28, 34, 52, 0.75);
-            --btn-hover: rgba(38, 46, 70, 0.95);
+            --bg-dark: #05060c;
+            --card-bg: rgba(13, 16, 28, 0.62);
+            --card-border: rgba(192, 132, 252, 0.28);
+            --btn-bg: rgba(24, 29, 48, 0.72);
+            --btn-hover: rgba(36, 44, 72, 0.92);
             --text-main: #f8fafc;
-            --text-muted: #94a3b8;
+            --text-muted: #a5b4fc;
         }
 
         * {
@@ -28,19 +28,113 @@
             justify-content: center;
             align-items: center;
             background-color: var(--bg-dark);
-            background-image:
-                radial-gradient(circle at 18% 20%, rgba(99, 102, 241, 0.18), transparent 42%),
-                radial-gradient(circle at 82% 78%, rgba(168, 85, 247, 0.16), transparent 45%),
-                linear-gradient(180deg, #090b10 0%, #0d101b 100%);
             color: var(--text-main);
             padding: 28px 16px;
             overflow-x: hidden;
+            overflow-y: auto;
+            position: relative;
+            perspective: 1100px;
         }
 
+        /* ===== พื้นหลังโลโก้ 3D ขยับเบาๆ ===== */
+        .bg-3d-wrapper {
+            position: fixed;
+            top: -12%;
+            left: -12%;
+            width: 124%;
+            height: 124%;
+            z-index: 0;
+            pointer-events: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transform-style: preserve-3d;
+            transition: transform 0.25s ease-out;
+        }
+
+        .bg-3d-image {
+            width: 100%;
+            height: 100%;
+            background: url('logo.png') center center / cover no-repeat;
+            opacity: 0.65;
+            filter: contrast(1.12) brightness(0.88);
+            animation: float3D 12s infinite ease-in-out;
+            will-change: transform;
+        }
+
+        @keyframes float3D {
+            0%, 100% {
+                transform: scale(1.06) translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg);
+            }
+            25% {
+                transform: scale(1.09) translate3d(-1.4%, -1.2%, 22px) rotateX(2.5deg) rotateY(-2.5deg);
+            }
+            50% {
+                transform: scale(1.07) translate3d(1.4%, 1%, 14px) rotateX(-2deg) rotateY(2.5deg);
+            }
+            75% {
+                transform: scale(1.1) translate3d(1.2%, -1.4%, 26px) rotateX(1.5deg) rotateY(1.5deg);
+            }
+        }
+
+        /* ===== เลเยอร์คุมความมืดให้ตัวหนังสืออ่านง่าย ===== */
+        .bg-overlay {
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(circle at center, rgba(16, 10, 38, 0.22) 0%, rgba(5, 6, 12, 0.86) 100%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* ===== สายฟ้าเคลื่อนไหว (Canvas) ===== */
+        #lightning-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        /* แสงแฟลชเบาๆ ตอนสายฟ้าฟาด */
+        .flash {
+            position: fixed;
+            inset: 0;
+            background: rgba(192, 132, 252, 0.14);
+            z-index: 3;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.12s ease-out;
+        }
+
+        /* ===== จุดประกายลอย ===== */
+        .spark {
+            position: fixed;
+            width: 3px;
+            height: 3px;
+            background: #ffffff;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #c084fc, 0 0 16px #a855f7;
+            z-index: 4;
+            pointer-events: none;
+            animation: floatSpark 6s infinite ease-in-out;
+        }
+
+        @keyframes floatSpark {
+            0% { transform: translateY(105vh) scale(0); opacity: 0; }
+            15% { opacity: 0.9; }
+            85% { opacity: 0.9; }
+            100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+        }
+
+        /* ===== การ์ดเนื้อหา ===== */
         .container {
             width: 100%;
             max-width: 430px;
             position: relative;
+            z-index: 10;
+            transform-style: preserve-3d;
         }
 
         .card {
@@ -48,16 +142,19 @@
             border: 1px solid var(--card-border);
             border-radius: 24px;
             padding: 36px 24px 28px;
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             box-shadow:
-                0 24px 60px rgba(0, 0, 0, 0.55),
-                inset 0 1px 0 rgba(255, 255, 255, 0.08);
+                0 24px 60px rgba(0, 0, 0, 0.6),
+                0 0 36px rgba(139, 92, 246, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            transform-style: preserve-3d;
+            transition: transform 0.2s ease-out;
         }
 
         .header {
             text-align: center;
-            margin-bottom: 28px;
+            margin-bottom: 26px;
         }
 
         .badge {
@@ -68,9 +165,9 @@
             font-weight: 600;
             letter-spacing: 0.08em;
             text-transform: uppercase;
-            color: #a5b4fc;
-            background: rgba(99, 102, 241, 0.12);
-            border: 1px solid rgba(129, 140, 248, 0.25);
+            color: #e9d5ff;
+            background: rgba(168, 85, 247, 0.16);
+            border: 1px solid rgba(192, 132, 252, 0.35);
             padding: 5px 12px;
             border-radius: 999px;
             margin-bottom: 14px;
@@ -89,6 +186,7 @@
             font-weight: 700;
             letter-spacing: -0.02em;
             margin-bottom: 8px;
+            text-shadow: 0 0 18px rgba(168, 85, 247, 0.55);
         }
 
         .subtitle {
@@ -107,7 +205,7 @@
             display: flex;
             align-items: stretch;
             background: var(--btn-bg);
-            border: 1px solid rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.09);
             border-radius: 16px;
             overflow: hidden;
             transition: transform 0.22s ease, background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
@@ -121,14 +219,14 @@
             top: 0;
             bottom: 0;
             width: 4px;
-            background: var(--accent, #818cf8);
+            background: var(--accent, #a855f7);
         }
 
         .social-item:hover {
             transform: translateY(-2px);
             background: var(--btn-hover);
-            border-color: rgba(255, 255, 255, 0.16);
-            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+            border-color: rgba(192, 132, 252, 0.45);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4), 0 0 18px rgba(139, 92, 246, 0.2);
         }
 
         .social-link {
@@ -150,26 +248,26 @@
         .social-sub {
             display: block;
             font-size: 12px;
-            color: var(--text-muted);
+            color: #94a3b8;
             margin-top: 2px;
         }
 
         .arrow {
-            color: var(--text-muted);
+            color: #cbd5e1;
             font-size: 15px;
             transition: transform 0.22s ease, color 0.22s ease;
         }
 
         .social-item:hover .arrow {
             transform: translate(2px, -2px);
-            color: var(--text-main);
+            color: #ffffff;
         }
 
         .copy-btn {
             background: transparent;
             border: none;
-            border-left: 1px solid rgba(255, 255, 255, 0.07);
-            color: var(--text-muted);
+            border-left: 1px solid rgba(255, 255, 255, 0.09);
+            color: #cbd5e1;
             padding: 0 14px;
             font-size: 12px;
             font-weight: 500;
@@ -179,8 +277,8 @@
         }
 
         .copy-btn:hover {
-            background: rgba(255, 255, 255, 0.06);
-            color: var(--text-main);
+            background: rgba(168, 85, 247, 0.2);
+            color: #ffffff;
         }
 
         .line { --accent: #00c300; }
@@ -192,7 +290,7 @@
         .footer {
             text-align: center;
             margin-top: 24px;
-            color: #64748b;
+            color: #94a3b8;
             font-size: 12px;
             letter-spacing: 0.04em;
         }
@@ -202,16 +300,17 @@
             bottom: 24px;
             left: 50%;
             transform: translateX(-50%) translateY(20px);
-            background: #1e293b;
+            background: rgba(24, 24, 48, 0.95);
             color: #f8fafc;
-            border: 1px solid rgba(148, 163, 184, 0.25);
+            border: 1px solid rgba(192, 132, 252, 0.35);
             padding: 10px 18px;
             border-radius: 999px;
             font-size: 13px;
             opacity: 0;
             pointer-events: none;
             transition: opacity 0.2s ease, transform 0.2s ease;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            z-index: 20;
         }
 
         .toast.show {
@@ -221,8 +320,19 @@
     </style>
 </head>
 <body>
+    <!-- พื้นหลังโลโก้ 3D -->
+    <div class="bg-3d-wrapper" id="bgWrapper">
+        <div class="bg-3d-image"></div>
+    </div>
+    <div class="bg-overlay"></div>
+
+    <!-- สายฟ้าเคลื่อนไหว -->
+    <canvas id="lightning-canvas"></canvas>
+    <div class="flash" id="flash"></div>
+
+    <!-- การ์ดติดต่อ -->
     <main class="container">
-        <section class="card">
+        <section class="card" id="card">
             <header class="header">
                 <div class="badge">
                     <span class="dot"></span>
@@ -296,6 +406,7 @@
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <script>
+        // ===== 1. ปุ่มคัดลอกลิงก์ =====
         const toast = document.getElementById('toast');
         let toastTimer;
 
@@ -320,6 +431,127 @@
                 }
             });
         });
+
+        // ===== 2. จุดประกายลอย =====
+        const sparkCount = 24;
+        for (let i = 0; i < sparkCount; i++) {
+            const spark = document.createElement('div');
+            spark.className = 'spark';
+            spark.style.left = Math.random() * 100 + '%';
+            spark.style.animationDelay = Math.random() * 6 + 's';
+            spark.style.animationDuration = (4 + Math.random() * 4) + 's';
+            document.body.appendChild(spark);
+        }
+
+        // ===== 3. ขยับพื้นหลัง 3D ตามเมาส์ / การแตะ / การเอียงมือถือ =====
+        const bgWrapper = document.getElementById('bgWrapper');
+        const card = document.getElementById('card');
+
+        function applyTilt(nx, ny) {
+            const x = Math.max(-1, Math.min(1, nx));
+            const y = Math.max(-1, Math.min(1, ny));
+            bgWrapper.style.transform = `translate3d(${-x * 20}px, ${-y * 20}px, 0) rotateY(${x * 4.5}deg) rotateX(${-y * 4.5}deg)`;
+            card.style.transform = `rotateY(${x * 3}deg) rotateX(${-y * 3}deg)`;
+        }
+
+        document.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth - 0.5) * 2;
+            const y = (e.clientY / window.innerHeight - 0.5) * 2;
+            applyTilt(x, y);
+        });
+
+        document.addEventListener('touchmove', (e) => {
+            if (!e.touches.length) return;
+            const t = e.touches[0];
+            const x = (t.clientX / window.innerWidth - 0.5) * 1.4;
+            const y = (t.clientY / window.innerHeight - 0.5) * 1.4;
+            applyTilt(x, y);
+        }, { passive: true });
+
+        window.addEventListener('deviceorientation', (e) => {
+            if (e.gamma === null || e.beta === null) return;
+            applyTilt(e.gamma / 30, (e.beta - 45) / 30);
+        }, { passive: true });
+
+        // ===== 4. เอฟเฟกต์สายฟ้าเคลื่อนไหวตลอดเวลา =====
+        const canvas = document.getElementById('lightning-canvas');
+        const ctx = canvas.getContext('2d');
+        const flash = document.getElementById('flash');
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        let bolts = [];
+
+        function createBolt(x, y, angle, length, branch = false) {
+            const segments = [];
+            let currX = x;
+            let currY = y;
+            const steps = branch ? 8 : 16;
+            const stepLength = length / steps;
+
+            for (let i = 0; i < steps; i++) {
+                const nextAngle = angle + (Math.random() - 0.5) * 1.1;
+                const nextX = currX + Math.cos(nextAngle) * stepLength;
+                const nextY = currY + Math.sin(nextAngle) * stepLength;
+                segments.push({ x1: currX, y1: currY, x2: nextX, y2: nextY });
+
+                if (!branch && Math.random() < 0.28) {
+                    bolts.push(createBolt(currX, currY, nextAngle + (Math.random() > 0.5 ? 0.65 : -0.65), length * 0.45, true));
+                }
+                currX = nextX;
+                currY = nextY;
+            }
+            return { segments, alpha: 1, width: branch ? 1.2 : 2.6 };
+        }
+
+        function triggerLightning() {
+            const startX = Math.random() * canvas.width;
+            const startY = Math.random() * (canvas.height * 0.2);
+            const angle = Math.PI / 2 + (Math.random() - 0.5) * 0.6;
+            const length = canvas.height * (0.55 + Math.random() * 0.45);
+
+            bolts.push(createBolt(startX, startY, angle, length, false));
+
+            flash.style.opacity = Math.random() * 0.45 + 0.15;
+            setTimeout(() => { flash.style.opacity = 0; }, 80);
+
+            setTimeout(triggerLightning, 700 + Math.random() * 1800);
+        }
+
+        function animateLightning() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            for (let i = bolts.length - 1; i >= 0; i--) {
+                const b = bolts[i];
+                ctx.save();
+                ctx.strokeStyle = `rgba(235, 220, 255, ${b.alpha})`;
+                ctx.shadowColor = '#a855f7';
+                ctx.shadowBlur = 18;
+                ctx.lineWidth = b.width;
+                ctx.beginPath();
+                b.segments.forEach((s) => {
+                    ctx.moveTo(s.x1, s.y1);
+                    ctx.lineTo(s.x2, s.y2);
+                });
+                ctx.stroke();
+                ctx.restore();
+
+                b.alpha -= 0.04;
+                if (b.alpha <= 0) {
+                    bolts.splice(i, 1);
+                }
+            }
+
+            requestAnimationFrame(animateLightning);
+        }
+
+        animateLightning();
+        triggerLightning();
     </script>
 </body>
 </html>
