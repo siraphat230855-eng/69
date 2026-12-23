@@ -3,13 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Social | Contact</title>
+    <title>ช่องทางการติดต่อ | Contact</title>
     <style>
+        :root {
+            --bg-dark: #090b10;
+            --card-bg: rgba(18, 22, 34, 0.78);
+            --card-border: rgba(255, 255, 255, 0.09);
+            --btn-bg: rgba(28, 34, 52, 0.75);
+            --btn-hover: rgba(38, 46, 70, 0.95);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', sans-serif;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
         }
 
         body {
@@ -17,104 +27,299 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            background-color: #11131a;
-            color: #f3f4f6;
-            padding: 24px 16px;
+            background-color: var(--bg-dark);
+            background-image:
+                radial-gradient(circle at 18% 20%, rgba(99, 102, 241, 0.18), transparent 42%),
+                radial-gradient(circle at 82% 78%, rgba(168, 85, 247, 0.16), transparent 45%),
+                linear-gradient(180deg, #090b10 0%, #0d101b 100%);
+            color: var(--text-main);
+            padding: 28px 16px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 430px;
+            position: relative;
         }
 
         .card {
-            width: 100%;
-            max-width: 400px;
-            background: #1a1d27;
-            border: 1px solid #2b3040;
-            border-radius: 18px;
-            padding: 32px 24px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 36px 24px 28px;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow:
+                0 24px 60px rgba(0, 0, 0, 0.55),
+                inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #a5b4fc;
+            background: rgba(99, 102, 241, 0.12);
+            border: 1px solid rgba(129, 140, 248, 0.25);
+            padding: 5px 12px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+        }
+
+        .dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #34d399;
+            box-shadow: 0 0 8px #34d399;
         }
 
         h1 {
-            text-align: center;
-            font-size: 22px;
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
             margin-bottom: 8px;
         }
 
         .subtitle {
-            text-align: center;
-            color: #9ca3af;
+            color: var(--text-muted);
             font-size: 14px;
-            margin-bottom: 24px;
-            line-height: 1.5;
+            line-height: 1.6;
         }
 
-        .social-btn {
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .social-item {
+            display: flex;
+            align-items: stretch;
+            background: var(--btn-bg);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: transform 0.22s ease, background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+            position: relative;
+        }
+
+        .social-item::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--accent, #818cf8);
+        }
+
+        .social-item:hover {
+            transform: translateY(-2px);
+            background: var(--btn-hover);
+            border-color: rgba(255, 255, 255, 0.16);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+        }
+
+        .social-link {
+            flex: 1;
             display: flex;
             align-items: center;
-            gap: 12px;
-            width: 100%;
-            padding: 14px 18px;
-            margin-bottom: 12px;
-            background: #232736;
-            border: 1px solid #32384d;
-            border-radius: 12px;
-            color: #ffffff;
-            font-size: 16px;
+            justify-content: space-between;
+            padding: 15px 16px 15px 20px;
+            color: var(--text-main);
             text-decoration: none;
-            transition: background-color 0.2s ease, border-color 0.2s ease;
+            gap: 12px;
         }
 
-        .social-btn:hover {
-            background: #2c3144;
-            border-color: #4b5563;
+        .social-title {
+            font-size: 15px;
+            font-weight: 600;
         }
 
-        .social-btn span {
-            flex: 1;
+        .social-sub {
+            display: block;
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 2px;
         }
 
-        .link-icon {
-            color: #9ca3af;
-            font-size: 14px;
+        .arrow {
+            color: var(--text-muted);
+            font-size: 15px;
+            transition: transform 0.22s ease, color 0.22s ease;
         }
+
+        .social-item:hover .arrow {
+            transform: translate(2px, -2px);
+            color: var(--text-main);
+        }
+
+        .copy-btn {
+            background: transparent;
+            border: none;
+            border-left: 1px solid rgba(255, 255, 255, 0.07);
+            color: var(--text-muted);
+            padding: 0 14px;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .copy-btn:hover {
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-main);
+        }
+
+        .line { --accent: #00c300; }
+        .ig { --accent: #e1306c; }
+        .fb { --accent: #1877f2; }
+        .dc { --accent: #5865f2; }
+        .support { --accent: #facc15; }
 
         .footer {
             text-align: center;
-            margin-top: 20px;
-            color: #6b7280;
+            margin-top: 24px;
+            color: #64748b;
             font-size: 12px;
+            letter-spacing: 0.04em;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: #1e293b;
+            color: #f8fafc;
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-size: 13px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
         }
     </style>
 </head>
 <body>
-    <div class="card">
-        <h1>ช่องทางการติดต่อ</h1>
-        <p class="subtitle">เลือกช่องทางที่ต้องการติดต่อได้เลย</p>
+    <main class="container">
+        <section class="card">
+            <header class="header">
+                <div class="badge">
+                    <span class="dot"></span>
+                    <span>Contact Hub</span>
+                </div>
+                <h1>ช่องทางการติดต่อ</h1>
+                <p class="subtitle">เลือกช่องทางที่สะดวกเพื่อเชื่อมต่อหรือส่งข้อความได้เลย</p>
+            </header>
 
-        <a href="https://line.me/ti/p/MNShdZVMEn" target="_blank" rel="noopener noreferrer" class="social-btn">
-            <span>LINE</span>
-            <span class="link-icon">↗</span>
-        </a>
+            <div class="links">
+                <div class="social-item line">
+                    <a href="https://line.me/ti/p/MNShdZVMEn" target="_blank" rel="noopener noreferrer" class="social-link">
+                        <div>
+                            <span class="social-title">LINE</span>
+                            <span class="social-sub">แชทส่วนตัวและสอบถาม</span>
+                        </div>
+                        <span class="arrow">↗</span>
+                    </a>
+                    <button type="button" class="copy-btn" data-url="https://line.me/ti/p/MNShdZVMEn" data-label="LINE">คัดลอก</button>
+                </div>
 
-        <a href="https://www.instagram.com/phumlaphat?gwpx=NXI1NnZwZmdpMm10&utm_source=qr" target="_blank" rel="noopener noreferrer" class="social-btn">
-            <span>Instagram</span>
-            <span class="link-icon">↗</span>
-        </a>
+                <div class="social-item ig">
+                    <a href="https://www.instagram.com/phumlaphat?gwpx=NXI1NnZwZmdpMm10&utm_source=qr" target="_blank" rel="noopener noreferrer" class="social-link">
+                        <div>
+                            <span class="social-title">Instagram</span>
+                            <span class="social-sub">ติดตามอัปเดตและสตอรี่</span>
+                        </div>
+                        <span class="arrow">↗</span>
+                    </a>
+                    <button type="button" class="copy-btn" data-url="https://www.instagram.com/phumlaphat?gwpx=NXI1NnZwZmdpMm10&utm_source=qr" data-label="Instagram">คัดลอก</button>
+                </div>
 
-        <a href="https://www.facebook.com/share/1AQCL3UGTH/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="social-btn">
-            <span>Facebook</span>
-            <span class="link-icon">↗</span>
-        </a>
+                <div class="social-item fb">
+                    <a href="https://www.facebook.com/share/1AQCL3UGTH/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="social-link">
+                        <div>
+                            <span class="social-title">Facebook</span>
+                            <span class="social-sub">หน้าโปรไฟล์และโพสต์</span>
+                        </div>
+                        <span class="arrow">↗</span>
+                    </a>
+                    <button type="button" class="copy-btn" data-url="https://www.facebook.com/share/1AQCL3UGTH/?mibextid=wwXIfr" data-label="Facebook">คัดลอก</button>
+                </div>
 
-        <a href="https://discord.gg/XrbcZWjuz" target="_blank" rel="noopener noreferrer" class="social-btn">
-            <span>Discord</span>
-            <span class="link-icon">↗</span>
-        </a>
+                <div class="social-item dc">
+                    <a href="https://discord.gg/XrbcZWjuz" target="_blank" rel="noopener noreferrer" class="social-link">
+                        <div>
+                            <span class="social-title">Discord</span>
+                            <span class="social-sub">พูดคุยและเข้าคอมมูนิตี้</span>
+                        </div>
+                        <span class="arrow">↗</span>
+                    </a>
+                    <button type="button" class="copy-btn" data-url="https://discord.gg/XrbcZWjuz" data-label="Discord">คัดลอก</button>
+                </div>
 
-        <a href="https://ezdn.app/stem49" target="_blank" rel="noopener noreferrer" class="social-btn">
-            <span>โดเนท / สนับสนุน</span>
-            <span class="link-icon">↗</span>
-        </a>
+                <div class="social-item support">
+                    <a href="https://ezdn.app/stem49" target="_blank" rel="noopener noreferrer" class="social-link">
+                        <div>
+                            <span class="social-title">โดเนท / สนับสนุน</span>
+                            <span class="social-sub">ส่งแรงใจและสนับสนุนผลงาน</span>
+                        </div>
+                        <span class="arrow">↗</span>
+                    </a>
+                    <button type="button" class="copy-btn" data-url="https://ezdn.app/stem49" data-label="ลิงก์โดเนท">คัดลอก</button>
+                </div>
+            </div>
 
-        <div class="footer">THANK YOU FOR VISITING</div>
-    </div>
+            <footer class="footer">THANK YOU FOR VISITING</footer>
+        </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        const toast = document.getElementById('toast');
+        let toastTimer;
+
+        function showToast(message) {
+            toast.textContent = message;
+            toast.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 1800);
+        }
+
+        document.querySelectorAll('.copy-btn').forEach((btn) => {
+            btn.addEventListener('click', async () => {
+                const url = btn.dataset.url;
+                const label = btn.dataset.label;
+                try {
+                    await navigator.clipboard.writeText(url);
+                    showToast(`คัดลอก${label}แล้ว`);
+                } catch {
+                    showToast('ไม่สามารถคัดลอกลิงก์ได้');
+                }
+            });
+        });
+    </script>
 </body>
 </html>
